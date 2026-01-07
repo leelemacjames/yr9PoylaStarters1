@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Intuition Starters - Year 9 MYP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .intro {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .question-visual {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .reveal-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 15px auto;
+        }
+
+        .reveal-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .reveal-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .answer-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f7ff;
+            border-left: 4px solid #4caf50;
+            border-radius: 8px;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-section.show {
+            display: block;
+        }
+
+        .thinking-prompt {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .answer-header {
+            font-size: 1.3em;
+            color: #4caf50;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .explanation {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .key-insight {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .key-insight strong {
+            color: #2e7d32;
+        }
+
+        .polya-note {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.95em;
+            color: #1565c0;
+        }
+
+        .progress {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-weight: bold;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mathematical Intuition Starters</h1>
+        <p class="subtitle">Building Pattern Recognition & Problem-Solving Instincts</p>
+
+        <div class="intro">
+            <strong>Pólya's Approach:</strong> Before jumping to formulas, develop your intuition. 
+            Try each question yourself first. Think about what you notice, what patterns emerge, 
+            what seems reasonable. Then reveal the answer to check your thinking.
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">Question 1: The Handshake Problem</span>
+            <div class="question-text">
+                There are 5 people in a room. If everyone shakes hands with everyone else exactly once, 
+                how many handshakes happen in total?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Before clicking "Reveal Answer": Try with smaller numbers. What if there were 
+                2 people? 3 people? Can you see a pattern?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(1)">Reveal Answer</button>
+            <div id="answer1" class="answer-section">
+                <div class="answer-header">✓ Answer: 10 handshakes</div>
+                <div class="explanation">
+                    <strong>Building Intuition:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Person 1 shakes hands with 4 people</li>
+                        <li>Person 2 shakes with 3 more people (already shook with Person 1)</li>
+                        <li>Person 3 shakes with 2 more people</li>
+                        <li>Person 4 shakes with 1 more person</li>
+                        <li>Person 5 has already shaken with everyone</li>
+                    </ul>
+                    <p style="margin-top: 15px;">
+                        Total: 4 + 3 + 2 + 1 = <strong>10 handshakes</strong>
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Pattern:</strong> For <em>n</em> people, the formula is 
+                    <code>n(n-1)/2</code>. This comes from choosing 2 people from <em>n</em> people.
+                    <br><br>
+                    For 5 people: 5 × 4 ÷ 2 = 10 ✓
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "If you can't solve a problem, solve a simpler one." 
+                    Starting with 2 or 3 people makes the pattern visible.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">Question 2: The Odd One Out</span>
+            <div class="question-text">
+                Look at this sequence of numbers:
+            </div>
+            <div class="question-visual">
+                2, 6, 12, 20, 30, 42, ?
+            </div>
+            <div class="thinking-prompt">
+                🤔 What's the next number? More importantly: What pattern do you see?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(2)">Reveal Answer</button>
+            <div id="answer2" class="answer-section">
+                <div class="answer-header">✓ Answer: 56</div>
+                <div class="explanation">
+                    <strong>Finding the Pattern:</strong>
+                    <p style="margin-top: 10px;">Look at the differences between consecutive terms:</p>
+                    <div class="question-visual">
+                        6 - 2 = 4<br>
+                        12 - 6 = 6<br>
+                        20 - 12 = 8<br>
+                        30 - 20 = 10<br>
+                        42 - 30 = 12
+                    </div>
+                    <p>The differences are: 4, 6, 8, 10, 12... (consecutive even numbers!)</p>
+                    <p>So the next difference should be <strong>14</strong></p>
+                    <p>Therefore: 42 + 14 = <strong>56</strong></p>
+                </div>
+                <div class="key-insight">
+                    <strong>Alternative View:</strong> Each term is <code>n(n+1)</code> where n = 1, 2, 3, 4, 5, 6...
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>1 × 2 = 2</li>
+                        <li>2 × 3 = 6</li>
+                        <li>3 × 4 = 12</li>
+                        <li>4 × 5 = 20</li>
+                        <li>5 × 6 = 30</li>
+                        <li>6 × 7 = 42</li>
+                        <li>7 × 8 = <strong>56</strong> ✓</li>
+                    </ul>
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> Look for patterns in differences. Often when direct 
+                    patterns aren't obvious, looking at how terms change reveals the structure.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">Question 3: The Rectangle Dilemma</span>
+            <div class="question-text">
+                A rectangle has a perimeter of 24 cm. What dimensions give the <strong>largest possible area</strong>?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Try some examples: What if it's 1×11? Or 5×7? Or 6×6? What do you notice?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(3)">Reveal Answer</button>
+            <div id="answer3" class="answer-section">
+                <div class="answer-header">✓ Answer: 6 cm × 6 cm (a square!)</div>
+                <div class="explanation">
+                    <strong>Testing Different Rectangles:</strong>
+                    <table style="margin: 15px auto; border-collapse: collapse; text-align: center;">
+                        <tr style="background: #f0f0f0; font-weight: bold;">
+                            <td style="padding: 8px; border: 1px solid #ddd;">Length</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Width</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Perimeter</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Area</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">1</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">11</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">24</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">11</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">3</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">9</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">24</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">27</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">5</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">7</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">24</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">35</td>
+                        </tr>
+                        <tr style="background: #e8f5e9;">
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>6</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>6</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>24</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>36</strong></td>
+                        </tr>
+                    </table>
+                    <p style="margin-top: 15px;">
+                        As the rectangle gets closer to a square, the area increases!
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Deep Insight:</strong> For a fixed perimeter, a square always has the maximum area. 
+                    This is related to the AM-GM inequality in mathematics.
+                    <br><br>
+                    <strong>Why this matters:</strong> Nature uses this principle! Soap bubbles minimize surface 
+                    area for a given volume by being spherical (3D version of this same idea).
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Draw a picture, make a table." Sometimes the pattern 
+                    only becomes clear when you organize your examples systematically.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">Question 4: The Staircase Pattern</span>
+            <div class="question-text">
+                You're building a staircase with blocks. The first step uses 1 block, the second step 
+                uses 2 blocks, the third uses 3 blocks, and so on.
+                <br><br>
+                How many blocks do you need for a staircase with 10 steps?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Draw it out if it helps. What are you actually adding up?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(4)">Reveal Answer</button>
+            <div id="answer4" class="answer-section">
+                <div class="answer-header">✓ Answer: 55 blocks</div>
+                <div class="explanation">
+                    <strong>The Direct Approach:</strong>
+                    <p style="margin-top: 10px;">
+                        Total = 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = <strong>55</strong>
+                    </p>
+                    
+                    <strong style="display: block; margin-top: 20px;">Gauss's Clever Trick:</strong>
+                    <p style="margin-top: 10px;">
+                        Pair up the numbers from opposite ends:
+                    </p>
+                    <div class="question-visual">
+                        (1 + 10) = 11<br>
+                        (2 + 9) = 11<br>
+                        (3 + 8) = 11<br>
+                        (4 + 7) = 11<br>
+                        (5 + 6) = 11
+                    </div>
+                    <p>We have 5 pairs, each adding to 11</p>
+                    <p>So: 5 × 11 = <strong>55</strong> ✓</p>
+                </div>
+                <div class="key-insight">
+                    <strong>The General Formula:</strong> For the sum 1 + 2 + 3 + ... + n, the answer is:
+                    <br><br>
+                    <code style="font-size: 1.1em;">n(n+1)/2</code>
+                    <br><br>
+                    For n=10: 10 × 11 ÷ 2 = 55 ✓
+                    <br><br>
+                    <strong>Legend has it</strong> that young Gauss (age 7!) discovered this when his 
+                    teacher asked the class to add 1 to 100 as busywork. Gauss had the answer in seconds: 5,050.
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Look for symmetry." Pairing numbers from opposite ends 
+                    reveals a beautiful pattern that makes calculation trivial.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-number">Question 5: The Fraction Puzzle</span>
+            <div class="question-text">
+                Without using a calculator, which is bigger?
+            </div>
+            <div class="question-visual">
+                7/12  or  5/8
+            </div>
+            <div class="thinking-prompt">
+                🤔 Can you find a way to compare them without converting to decimals?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(5)">Reveal Answer</button>
+            <div id="answer5" class="answer-section">
+                <div class="answer-header">✓ Answer: 5/8 is bigger</div>
+                <div class="explanation">
+                    <strong>Method 1: Common Denominator</strong>
+                    <p style="margin-top: 10px;">
+                        LCM of 12 and 8 is 24
+                    </p>
+                    <div class="question-visual">
+                        7/12 = 14/24<br>
+                        5/8 = 15/24
+                    </div>
+                    <p>Since 15/24 > 14/24, we know <strong>5/8 > 7/12</strong></p>
+                    
+                    <strong style="display: block; margin-top: 20px;">Method 2: Compare to 1/2</strong>
+                    <p style="margin-top: 10px;">
+                        7/12 is just slightly more than 6/12 = 1/2<br>
+                        5/8 is just slightly more than 4/8 = 1/2
+                    </p>
+                    <p>
+                        But 5/8 is "1/8 more than half" while 7/12 is "1/12 more than half"<br>
+                        Since 1/8 > 1/12, we know <strong>5/8 is bigger</strong>
+                    </p>
+
+                    <strong style="display: block; margin-top: 20px;">Method 3: Cross Multiply</strong>
+                    <p style="margin-top: 10px;">
+                        Compare 7×8 vs 5×12<br>
+                        56 vs 60<br>
+                        Since 60 > 56, we know <strong>5/8 > 7/12</strong>
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The Deeper Skill:</strong> There are multiple valid approaches. Picking the most 
+                    efficient one for the specific numbers is part of mathematical maturity.
+                    <br><br>
+                    Sometimes converting to decimals (0.583... vs 0.625) is fastest. Sometimes benchmarking 
+                    against 1/2 gives instant intuition. Sometimes common denominators are clearest.
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Can you solve it differently?" Having multiple methods 
+                    helps you check your work and builds deeper understanding.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-number">Question 6: The Age Riddle</span>
+            <div class="question-text">
+                I'm thinking of two numbers. Their sum is 20 and their product is 96.
+                <br><br>
+                What are the two numbers?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Try guessing and checking. What pairs add to 20? Which one multiplies to 96?
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(6)">Reveal Answer</button>
+            <div id="answer6" class="answer-section">
+                <div class="answer-header">✓ Answer: 8 and 12</div>
+                <div class="explanation">
+                    <strong>Systematic Guessing:</strong>
+                    <table style="margin: 15px auto; border-collapse: collapse; text-align: center;">
+                        <tr style="background: #f0f0f0; font-weight: bold;">
+                            <td style="padding: 8px; border: 1px solid #ddd;">Number 1</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Number 2</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Sum</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Product</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">1</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">19</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">20 ✓</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">19 ✗</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">5</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">15</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">20 ✓</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">75 ✗</td>
+                        </tr>
+                        <tr style="background: #e8f5e9;">
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>8</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>12</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>20 ✓</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>96 ✓</strong></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">10</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">10</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">20 ✓</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">100 ✗</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="key-insight">
+                    <strong>The Algebraic Approach:</strong> If you call the numbers <em>x</em> and <em>y</em>:
+                    <br><br>
+                    x + y = 20<br>
+                    x × y = 96
+                    <br><br>
+                    This leads to solving: x(20 - x) = 96<br>
+                    Which gives: x² - 20x + 96 = 0<br>
+                    Factoring: (x - 8)(x - 12) = 0<br>
+                    So x = 8 or x = 12
+                    <br><br>
+                    <strong>But for Year 9:</strong> Systematic guessing is perfectly valid and builds intuition!
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "If you can't think of an elegant method, use a crude one." 
+                    Guessing systematically is a legitimate problem-solving strategy.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card">
+            <span class="question-number">Question 7: The Clock Angle</span>
+            <div class="question-text">
+                What is the angle between the hour hand and minute hand at 3:15?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Draw a clock face. Where is each hand pointing? Remember: the hour hand moves too!
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(7)">Reveal Answer</button>
+            <div id="answer7" class="answer-section">
+                <div class="answer-header">✓ Answer: 7.5 degrees</div>
+                <div class="explanation">
+                    <strong>Understanding Hand Movement:</strong>
+                    <p style="margin-top: 10px;">
+                        <strong>Minute hand at 15 minutes:</strong><br>
+                        Points at the 3, which is 90° from 12
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Hour hand at 3:15:</strong><br>
+                        It's not exactly at 3! It's moved 1/4 of the way from 3 to 4.<br>
+                        Each hour = 30° (since 360° ÷ 12 = 30°)<br>
+                        In 15 minutes, hour hand moves: 30° × (15/60) = 30° × 0.25 = 7.5°<br>
+                        So hour hand is at: 90° + 7.5° = 97.5°
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Angle between them:</strong><br>
+                        97.5° - 90° = <strong>7.5°</strong>
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>Common Mistake:</strong> Thinking the hour hand stays exactly on the 3 until 4:00. 
+                    It moves continuously!
+                    <br><br>
+                    <strong>The Formula:</strong> If hour hand is at hour H and minute hand at minute M:
+                    <br>
+                    Angle = |30H - 6M + M/2|
+                    <br><br>
+                    For 3:15: |30(3) - 6(15) + 15/2| = |90 - 90 + 7.5| = 7.5° ✓
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Draw a picture!" Clock problems become much clearer 
+                    when you sketch the clock face and think about how the hands actually move.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card">
+            <span class="question-number">Question 8: The Chocolate Bar</span>
+            <div class="question-text">
+                You have a 6×4 chocolate bar (6 squares by 4 squares = 24 squares total).
+                You want to break it into individual squares.
+                <br><br>
+                What's the minimum number of breaks needed?
+            </div>
+            <div class="thinking-prompt">
+                🤔 Try it with a smaller bar first (like 2×2). Each break separates one piece into two pieces...
+            </div>
+            <button class="reveal-button" onclick="revealAnswer(8)">Reveal Answer</button>
+            <div id="answer8" class="answer-section">
+                <div class="answer-header">✓ Answer: 23 breaks</div>
+                <div class="explanation">
+                    <strong>The Beautiful Insight:</strong>
+                    <p style="margin-top: 10px;">
+                        Start with 1 piece.<br>
+                        End with 24 pieces.<br>
+                        Each break increases the number of pieces by exactly 1.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        So you need: 24 - 1 = <strong>23 breaks</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>It doesn't matter how you break it!</strong><br>
+                        Break horizontally first? Vertically first? Randomly?<br>
+                        You always need exactly 23 breaks to go from 1 piece to 24 pieces.
+                    </p>
+                </div>
+                <div class="key-insight">
+                    <strong>The General Principle:</strong> For an m×n chocolate bar, you need 
+                    <strong>(m×n) - 1</strong> breaks.
+                    <br><br>
+                    This is a beautiful example of an <em>invariant</em> - something that stays the same 
+                    regardless of your strategy. Each break adds exactly one piece, always.
+                    <br><br>
+                    <strong>Try it yourself:</strong> 2×2 bar needs 3 breaks. 3×3 bar needs 8 breaks.
+                </div>
+                <div class="polya-note">
+                    <strong>Pólya's Wisdom:</strong> "Look for what doesn't change." Finding invariants 
+                    (things that remain constant) often reveals the deep structure of a problem.
+                </div>
+            </div>
+        </div>
+
+        <div class="progress" id="progress">
+            Questions answered: <span id="answered">0</span> / 8
+        </div>
+
+        <div class="footer">
+            Year 9 MYP Mathematics | Building Mathematical Intuition | Pólya Problem-Solving Approach
+        </div>
+    </div>
+
+    <script>
+        let answeredCount = 0;
+
+        function revealAnswer(questionNum) {
+            const answerDiv = document.getElementById('answer' + questionNum);
+            const button = event.target;
+            
+            if (!answerDiv.classList.contains('show')) {
+                answerDiv.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.style.background = '#757575';
+                answeredCount++;
+                updateProgress();
+                
+                // Smooth scroll to answer
+                setTimeout(() => {
+                    answerDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } else {
+                answerDiv.classList.remove('show');
+                button.textContent = 'Reveal Answer';
+                button.style.background = '#667eea';
+                answeredCount--;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('answered').textContent = answeredCount;
+        }
+    </script>
+</body>
+</html>
